@@ -27,7 +27,10 @@ difference how to actually perform such operation
 ### Docker
 
 [Link to the official instructions](https://help.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages)
-1. Login to the git-hub container registry using `docker login`. Use your git-hub user name as Username and a PAT as password.
+1. Login to the git-hub container registry using `docker login`. Use your git-hub user name as Username and a PAT as password:
+```
+cat ~/TOKEN.txt | docker login https://docker.pkg.github.com -u USERNAME --password-stdin
+```
 2. Use `docker pull docker.pkg.github.com/pyfstat/pyfstat/pyfstat:<tag>` to pull the [desired container](https://github.com/PyFstat/PyFstat/packages). Each container therein shows its own tag and pull commmand.
 
 
@@ -45,3 +48,15 @@ The operations are alike the Docker use case given that Singularity is compatibl
 
 [Container tags](https://github.com/PyFstat/PyFstat/packages) work in the exact same way as for the Docker use case. 
 
+## run a container
+
+To run a container you have already pulled, you need to use the full image name
+(as also helpfully listed by `docker images`):
+```
+docker run -it --rm docker.pkg.github.com/pyfstat/pyfstat/pyfstat
+```
+This will by default try to run the `latest` image if you have one.
+For a named tagged image, try
+```
+docker run -it --rm docker.pkg.github.com/pyfstat/pyfstat/pyfstat:tag
+```
