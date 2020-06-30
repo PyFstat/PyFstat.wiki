@@ -60,3 +60,13 @@ For a named tagged image, try
 ```
 docker run -it --rm docker.pkg.github.com/pyfstat/pyfstat/pyfstat:tag
 ```
+
+If you pulled your container as `container_name.sif` using Singularity, we encourage to use
+```
+singularity exec container_name.sif <command to run> <args>
+```
+to run a particular command or 
+```
+singularity shell container_name.sif
+```
+to run an interactive shell.
