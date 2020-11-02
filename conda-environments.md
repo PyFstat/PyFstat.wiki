@@ -39,4 +39,8 @@ conda activate pyfstat
 Note that, unlike a pure `pip` install, this **will** automatically include a full set of ephemerides,
 and you don't need to download those manually.
 
-Be warned though that behaviour on later updating the lalsuite and/or pyfstat installations has **not been tested**. Probably, only ever updating `lalsuite` through `conda`, and only `pyfstat` and other custom dependencies through `pip`, will be safest.
+To update after a new release, please do
+```
+conda update -c conda-forge pyfstat
+```
+(Note the `-c conda-forge` is important, otherwise it will change a lot of packages to the default channel.)
