@@ -1,8 +1,7 @@
 As described in the [README](https://github.com/PyFstat/PyFstat/blob/master/README.md),
 one of the options for installing PyFstat is [conda](https://docs.conda.io/en/latest/).
 
-At the moment, we are not releasing PyFstat directly to conda-forge,
-but you can install `pip` in any conda environment and use it to install PyFstat.
+Since v1.8.0, PyFstat is available [directly from conda-forge](https://anaconda.org/conda-forge/pyfstat).
 
 If you don't have your own preferred environment already,
 you can start from an
@@ -15,10 +14,7 @@ channels:
     - conda-forge
     - defaults
 dependencies:
-    - lalsuite
-    - pip
-    - pip:
-      - pyfstat
+    - pyfstat
 ```
 1. save the above code block as a `pyfstat.yml` file
 1. run
