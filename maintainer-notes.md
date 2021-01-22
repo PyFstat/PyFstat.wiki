@@ -15,3 +15,31 @@ Currently, a full release should update the following:
 1. The standard release procedure, for simplicity, currently _works directly off master_. If however a bugfix release `vx.y.z+1` to the latest stable release `vx.y.z` is needed while master development has already progressed to a backwards-incompatible point that would require a vx.y+1.z release, but is not ready for that one yet, then a _bugfix release should be made off a separate release branch_. Fork this _after_ updating the changelog for `vx.y.z+1` on master, then merge in or cherry-pick the required bugfix commits.
 1. Go to https://github.com/PyFstat/PyFstat/releases , copy the text from the last release notes as a template, and click on "Draft a new release".
 1. Update the "tag version" and "Release title" fields to the same `vx.y.z` number and paste the detailed description, updating in it the version number, date and changelog excerpt. Click on "Publish release".
+1. Go through the list of release channels that need to be updated; most are automated or at least semi-automated. See details below.
+
+## Dcker builds
+
+* Fully automatic.
+* Check the [status of the auto-build action](https://github.com/PyFstat/PyFstat/actions?query=workflow%3ADocker).
+* It's configured from [this .yml](https://github.com/PyFstat/PyFstat/blob/master/.github/workflows/docker-publish.yml).
+
+## Zenodo
+* This should update automatically, usually within seconds. If it doesn't, check [here](https://zenodo.org/account/settings/github/repository/PyFstat/PyFstat) for failures and, if we can't fix it from our side, report it [here](https://zenodo.org/support).
+
+## PyPi
+
+* Fully automatic.
+* Packages are uploaded at the end of the [main "Integration Tests" action](https://github.com/PyFstat/PyFstat/actions?query=workflow%3A%22Integration+Tests%22) whenever a release (=tag) is created. The action is configured from [this .yml](https://github.com/PyFstat/PyFstat/blob/master/.github/workflows/integration.yml). It tries to upload to [test.pypi.org](https://test.pypi.org/project/PyFstat/) first and to the main instance only if that one worked.
+
+## Conda forge
+
+* An automated bot watches for PyPi releases and then creates a PR on https://github.com/conda-forge/pyfstat-feedstock/pulls . This can take a while, see [here](https://pysteps.readthedocs.io/en/latest/developer_guide/update_conda_forge.html#conda-forge-autotick-bot), and will not generate additional PRs if there are two releases within a short window (hence, avoid those!).
+* The bot's checkboxes should be followed before merging; in particular, **LALSuite dependencies** need to be manually updated if they have changed, as conda uses separate packages for the different modules of the suite while our own requirements.txt and setup.py refer to a global LALSuite version number. To get the right numbers, you may need to dig through LALSuite's history, or:
+  1. install the new PyPi package into a local venv
+  1. inside python, check `import lalpulsar`, `lalpulsar.__version__`
+  1. outside python, check `lalapps_version`
+
+## ReadThe Docs
+
+* The [stable channel](https://pyfstat.readthedocs.io/en/stable/) will automatically update (check build status [here](https://readthedocs.org/projects/pyfstat/builds/)).
+* Permanent version-specific `vx.y.z` builds should also usually be created automatically, but if one must be triggered manually, this can be done through the dropdown and "Build Version" button on that same page.
