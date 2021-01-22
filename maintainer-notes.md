@@ -10,6 +10,7 @@ Currently, a full release should update the following:
 * ReadTheDocs documentation: https://pyfstat.readthedocs.io/en/stable/
 
 # release process
+1. Check if the last release has processed fully - in particular, for conda forge we should not start a new release from the github side before their bot has processed the last one, otherwise it will apparently skip it.
 1. Decide on a new version name. The scheme is `vx.y.z` where `x=1` until further notice (i.e. until any very significant core rewrite), `y` gets incremented for any significant new features or backwards-incompatible API changes, and `z` gets incremented for any other small changes (bug fixes, minor additions, changes only to documentation or examples, etc).
 1. Update the [changelog](https://github.com/PyFstat/PyFstat/blob/master/CHANGELOG.md) on master.
 1. The standard release procedure, for simplicity, currently _works directly off master_. If however a bugfix release `vx.y.z+1` to the latest stable release `vx.y.z` is needed while master development has already progressed to a backwards-incompatible point that would require a vx.y+1.z release, but is not ready for that one yet, then a _bugfix release should be made off a separate release branch_. Fork this _after_ updating the changelog for `vx.y.z+1` on master, then merge in or cherry-pick the required bugfix commits.
