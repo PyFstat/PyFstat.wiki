@@ -18,11 +18,12 @@ Currently, a full release should update the following:
 1. Update the "tag version" and "Release title" fields to the same `vx.y.z` number and paste the detailed description, updating in it the version number, date and changelog excerpt. Click on "Publish release".
 1. Go through the list of release channels that need to be updated; most are automated or at least semi-automated. See details below.
 
-## Dcker builds
+## Docker builds
 
 * Fully automatic.
 * Check the [status of the auto-build action](https://github.com/PyFstat/PyFstat/actions?query=workflow%3ADocker).
 * It's configured from [this .yml](https://github.com/PyFstat/PyFstat/blob/master/.github/workflows/docker-publish.yml).
+* Also see the [[Containers]] page.
 
 ## Zenodo
 * This should update automatically, usually within seconds. If it doesn't, check [here](https://zenodo.org/account/settings/github/repository/PyFstat/PyFstat) for failures and, if we can't fix it from our side, report it [here](https://zenodo.org/support).
