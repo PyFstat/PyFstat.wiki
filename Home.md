@@ -1,5 +1,6 @@
 Welcome to the PyFstat wiki!
 
-* Installation instructions and a small contribution guide can be found in the [README](https://github.com/PyFstat/PyFstat/blob/master/README.md).
-* The easiest way to get started with the package is to read and run some of the [examples](https://github.com/PyFstat/PyFstat/blob/master/examples) which hopefully should be self-explanatory. Note that some search scripts require you to run a separate data generation script in the same directory first, while others generate their own data.
-* See [here](https://github.com/PyFstat/PyFstat/wiki/Priors) for help with defining priors for MCMC-based searches.
+* See the [README](https://github.com/PyFstat/PyFstat/blob/master/README.md) for [installation instructions](https://github.com/PyFstat/PyFstat#installation), a [contributing guide](https://github.com/PyFstat/PyFstat#contributing-to-pyfstat) and [how to cite PyFstat](https://github.com/PyFstat/PyFstat#citing-this-work) in scientific papers.
+* The main usage and API documentation for PyFstat is now maintained at: https://pyfstat.readthedocs.io/ 
+* The easiest way to get started with practical usage of the package is to read and run some of the [examples](https://github.com/PyFstat/PyFstat/blob/master/examples) which hopefully should be self-explanatory. Note that some search scripts require you to run a separate data generation script in the same directory first, while others generate their own data. These can also be run [on mybinder.org](https://mybinder.org/v2/gh/PyFstat/PyFstat/master).
+* See the sidebar for other pages in this wiki, which mostly cover technical aspects.
