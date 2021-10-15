@@ -13,30 +13,29 @@ which will install `Miniconda`.
 Since v1.8.0, PyFstat is available [directly from conda-forge](https://anaconda.org/conda-forge/pyfstat).
 
 If you prefer to [manage your own conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html),
-all you need to do for adding PyFstat to it is
+you can simply
+* add `pyfstat` as a dependency to an existing recipe
+* or, to install PyFstat into your currently active environment, just run
 ```
 conda install -c conda-forge pyfstat 
 ```
-Alternatively, you can start from an
-[igwn environment](https://computing.docs.ligo.org/conda/)
-(contains many gravitational-wave data analysis tools, warning: huge download size!)
-or from a minimal clean environment using a recipe like the following:
-```yaml
-name: pyfstat
-channels:
-    - conda-forge
-    - defaults
-dependencies:
-    - pyfstat
-```
-1. save the above code block as a `pyfstat.yml` file
+
+Alternatively, to not have PyFstat interfere with any of your other setups
+and to start from a minimal clean environment:
+1. download [pyfstat.yml](files/pyfstat.yml "pyfstat.yml")
 1. run
 ```
 conda env create -f pyfstat.yml
 conda activate pyfstat
 ```
 
-Note that, unlike a pure `pip` install, this **will** automatically include a full set of ephemerides,
+Most of the dependencies of PyFstat (but not PyFstat itself so far)
+are also contained in the [igwn environments](https://computing.docs.ligo.org/conda/)
+which contain many gravitational-wave data analysis tools.
+(Warning: huge download size!)
+
+Note that, unlike a pure `pip` install, any of these ways of installing PyFstat from conda-forge
+**will** automatically include a full set of ephemerides,
 and you don't need to download those manually.
 
 To update after a new release, please do
