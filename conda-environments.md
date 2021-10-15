@@ -12,21 +12,21 @@ which will install `Miniconda`.
 
 Since v1.8.0, PyFstat is available [directly from conda-forge](https://anaconda.org/conda-forge/pyfstat).
 
-If you prefer to [manage your own conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html),
-you can simply
-* add `pyfstat` as a dependency to an existing recipe
-* or, to install PyFstat into your currently active environment, just run
-```
-conda install -c conda-forge pyfstat 
-```
-
-Alternatively, to not have PyFstat interfere with any of your other setups
+To not have PyFstat interfere with any of your other setups
 and to start from a minimal clean environment:
 1. download [pyfstat.yml](files/pyfstat.yml "pyfstat.yml")
 1. run
 ```
 conda env create -f pyfstat.yml
 conda activate pyfstat
+```
+
+Alternatively, if you prefer to [manage your own conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html),
+you can simply
+* add `pyfstat` as a dependency to an existing recipe
+* or, to install PyFstat into your currently active environment, just run
+```
+conda install -c conda-forge pyfstat 
 ```
 
 Most of the dependencies of PyFstat (but not PyFstat itself so far)
