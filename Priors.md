@@ -1,1 +1,2 @@
-instructions moved to https://pyfstat.readthedocs.io/en/latest/pyfstat.html#module-pyfstat.mcmc_based_searches#defining-the-prior
+instructions moved to
+https://pyfstat.readthedocs.io/en/latest/pyfstat.html#defining-the-prior
