@@ -11,7 +11,6 @@ Currently, a full release should update the following:
 
 # release process
 1. Check if the integration tests currently pass, and ideally also manually run the slower "Run examples" action by hand from [here](https://github.com/PyFstat/PyFstat/actions/workflows/run_examples.yml).
-1. For now, also run a manual local test against the current conda-forge dependencies - see https://github.com/PyFstat/PyFstat/issues/354 for automating this.
 1. Check if the last release has processed fully - in particular, for conda forge we should not start a new release from the github side before their bot has processed the last one, otherwise it will apparently skip it.
 1. Decide on a new version name. The scheme is `vx.y.z` where `x=1` until further notice (i.e. until any very significant core rewrite), `y` gets incremented for any significant new features or backwards-incompatible API changes, and `z` gets incremented for any other small changes (bug fixes, minor additions, changes only to documentation or examples, etc).
 1. Update the [changelog](https://github.com/PyFstat/PyFstat/blob/master/CHANGELOG.md) on master.
