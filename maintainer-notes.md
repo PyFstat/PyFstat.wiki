@@ -41,6 +41,7 @@ Currently, a full release should update the following:
   1. install the new PyPi package into a local venv
   1. inside python, check `import lalpulsar`, `lalpulsar.__version__`
   1. outside python, check `lalapps_version`
+* For _release candidates_, a more manual procedure is needed, see [this documentation](https://conda-forge.org/docs/maintainer/knowledge_base.html#pre-release-builds). NOTE that when they say "Used a personal fork of the feedstock to propose changes" they actually mean "personal" as in "single-user", because "PRs from organization accounts cannot be rerendered because of GitHub permissions", so the first step is to fork into the maintainer's own namespace (not into `pyfstat`), create a branch with the updated recipe there, and then a PR into the official feedstock repo's `rc` branch.
 
 ## ReadThe Docs
 
