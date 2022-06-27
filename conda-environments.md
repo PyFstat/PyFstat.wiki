@@ -1,14 +1,10 @@
 As described in the [README](https://github.com/PyFstat/PyFstat/blob/master/README.md),
 one of the options for installing PyFstat is [conda](https://docs.conda.io/en/latest/).
 
-If you don't have it on your system yet, you can install either the
-stripped down [`Miniconda`](https://conda.pydata.org/miniconda.html) package,
-or the full-featured [`Anaconda`](https://www.anaconda.com/products/individual#Downloads).
-(These are essentially the same,
-but the `Anaconda` version installs a variety of useful packages such as `numpy` and `scipy` by default).
-The fastest/easiest method is to follow your OS instructions
-[here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/)
-which will install `Miniconda`.
+If you don't have it on your system yet,
+the fastest/easiest method is to install the minimal `Miniconda` distribution,
+following the instructions for your operating system at
+[here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/).
 
 Since v1.8.0, PyFstat is available [directly from conda-forge](https://anaconda.org/conda-forge/pyfstat).
 
@@ -38,7 +34,10 @@ Note that, unlike a pure `pip` install, any of these ways of installing PyFstat 
 **will** automatically include a full set of ephemerides,
 and you don't need to download those manually.
 
-To update after a new release, please do
+To update after a new release,
+it might be smartest to just wipe and recreate your environment.
+Alternatively, being aware of possible side effects,
+and especially only if you have not manually installed/upgraded any packages with `pip` in the same environment:
 ```
 conda update -c conda-forge pyfstat
 ```
