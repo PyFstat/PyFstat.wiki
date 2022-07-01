@@ -8,6 +8,8 @@ following the instructions for your operating system at
 
 Since v1.8.0, PyFstat is available [directly from conda-forge](https://anaconda.org/conda-forge/pyfstat).
 
+# creating a new environment
+
 To not have PyFstat interfere with any of your other setups
 and to start from a minimal clean environment:
 1. download [pyfstat.yml](files/pyfstat.yml "pyfstat.yml")
@@ -17,13 +19,17 @@ conda env create -f pyfstat.yml
 conda activate pyfstat
 ```
 
+# adding to an existing environment
+
 Alternatively, if you prefer to [manage your own conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html),
 you can simply
 * add `pyfstat` as a dependency to an existing recipe
 * or, to install PyFstat into your currently active environment, just run
-```
+```## 
 conda install -c conda-forge pyfstat 
 ```
+
+# igwn environments
 
 Most of the dependencies of PyFstat (but not PyFstat itself so far)
 are also contained in the [igwn environments](https://computing.docs.ligo.org/conda/)
@@ -34,6 +40,8 @@ Note that, unlike a pure `pip` install, any of these ways of installing PyFstat 
 **will** automatically include a full set of ephemerides,
 and you don't need to download those manually.
 
+# updating to a new release
+
 To update after a new release,
 it might be smartest to just wipe and recreate your environment.
 Alternatively, being aware of possible side effects,
@@ -42,3 +50,18 @@ and especially only if you have not manually installed/upgraded any packages wit
 conda update -c conda-forge pyfstat
 ```
 (Note the `-c conda-forge` is important, otherwise it will change a lot of packages to the default channel.)
+
+# optional dependency: pycuda
+
+If you want to use the `pycuda` implementation of the transient-CW detection statistics,
+you also need to do
+```
+conda install -c conda-forge pycuda
+```
+Depending on your operating system, that may already be sufficient, or you may _also_ have to do
+```
+conda install -c conda-forge compilers
+```
+to get a working `nvcc`.
+
+Or better yet, you could add these dependencies to your copy of the .yml recipe.
