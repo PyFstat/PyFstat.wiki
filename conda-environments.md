@@ -8,6 +8,10 @@ following the instructions for your operating system at
 
 Since v1.8.0, PyFstat is available [directly from conda-forge](https://anaconda.org/conda-forge/pyfstat).
 
+Any of these ways of installing PyFstat from conda-forge
+will automatically include a full set of ephemerides,
+and you shouldn't need to download those manually.
+
 # creating a new environment
 
 To not have PyFstat interfere with any of your other setups
@@ -35,10 +39,6 @@ Most of the dependencies of PyFstat (but not PyFstat itself so far)
 are also contained in the [igwn environments](https://computing.docs.ligo.org/conda/)
 which contain many gravitational-wave data analysis tools.
 (Warning: huge download size!)
-
-Note that, unlike a pure `pip` install, any of these ways of installing PyFstat from conda-forge
-**will** automatically include a full set of ephemerides,
-and you don't need to download those manually.
 
 # updating to a new release
 
