@@ -62,6 +62,6 @@ Depending on your operating system, that may already be sufficient, or you may _
 ```
 conda install -c conda-forge compilers cudatoolkit-dev
 ```
-to get a working `nvcc` with a compatible `gcc.
+to get a working `nvcc` with a compatible `gcc`.
 
 Or better yet, you could add these dependencies to your copy of the .yml recipe.
