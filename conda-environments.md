@@ -12,15 +12,42 @@ Any of these ways of installing PyFstat from conda-forge
 will automatically include a full set of ephemerides,
 and you shouldn't need to download those manually.
 
+In the commands below,
+we use the improved installer
+[mamba](https://mamba.readthedocs.io/)
+instead of plain `conda`,
+since it resolves dependencies much faster.
+If you can't or don't want to use it,
+just replace all `mamba` with `conda`.
+
 # creating a new environment
 
 To not have PyFstat interfere with any of your other setups
 and to start from a minimal clean environment:
-1. download [pyfstat.yml](files/pyfstat.yml "pyfstat.yml")
+Will update the wiki after this is is merged, suggested text for the https://github.com/PyFstat/PyFstat/wiki/conda-environments#creating-a-new-environment section:
+
+1. download [pyfstat.yml](https://raw.githubusercontent.com/PyFstat/PyFstat/master/etc/pyfstat.yml)
 1. run
 ```
-conda env create -f pyfstat.yml
-conda activate pyfstat
+mamba env create -f pyfstat.yml
+mamba activate pyfstat
+```
+or, from the main directory of a git clone, run:
+```
+mamba env create -f etc/pyfstat.yml
+mamba activate pyfstat
+```
+
+Or, if you plan to contribute to PyFstat development,
+instead definitely start from a clone and then please do
+```
+mamba env create -f etc/pyfstat-dev.yml
+mamba activate pyfstat-dev
+```
+and in this case don't forget to run afterwards one more command
+to set you up for automated code quality checks:
+```
+pre-commit install
 ```
 
 # adding to an existing environment
@@ -30,7 +57,7 @@ you can simply
 * add `pyfstat` as a dependency to an existing recipe
 * or, to install PyFstat into your currently active environment, just run
 ```## 
-conda install -c conda-forge pyfstat 
+mamba install -c conda-forge pyfstat 
 ```
 
 # igwn environments
@@ -47,21 +74,23 @@ it might be smartest to just wipe and recreate your environment.
 Alternatively, being aware of possible side effects,
 and especially only if you have not manually installed/upgraded any packages with `pip` in the same environment:
 ```
-conda update -c conda-forge pyfstat
+mamba update -c conda-forge pyfstat
 ```
 (Note the `-c conda-forge` is important, otherwise it will change a lot of packages to the default channel.)
 
 # optional dependency: pycuda
 
 If you want to use the `pycuda` implementation of the transient-CW detection statistics,
-you also need to do
+you also need to add the corresponding package to your `.yml` file,
+or in an existing environment do
 ```
-conda install -c conda-forge pycuda
+mamba install -c conda-forge pycuda
 ```
 Depending on your operating system, that may already be sufficient, or you may _also_ have to do
 ```
-conda install -c conda-forge compilers cudatoolkit-dev
+mamba install -c conda-forge compilers cudatoolkit-dev
 ```
+(or add those two packages to the `.yml`)
 to get a working `nvcc` with a compatible `gcc`.
 
 Or better yet, you could add these dependencies to your copy of the .yml recipe.
