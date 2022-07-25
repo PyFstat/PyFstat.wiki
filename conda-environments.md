@@ -38,7 +38,9 @@ mamba env create -f etc/pyfstat.yml
 mamba activate pyfstat
 ```
 
-Or, if you plan to contribute to PyFstat development,
+## development environment
+
+If you plan to contribute to PyFstat development,
 instead definitely start from a clone and then please do
 ```
 mamba env create -f etc/pyfstat-dev.yml
