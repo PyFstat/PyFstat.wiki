@@ -24,7 +24,6 @@ just replace all `mamba` with `conda`.
 
 To not have PyFstat interfere with any of your other setups
 and to start from a minimal clean environment:
-Will update the wiki after this is is merged, suggested text for the https://github.com/PyFstat/PyFstat/wiki/conda-environments#creating-a-new-environment section:
 
 1. download [pyfstat.yml](https://raw.githubusercontent.com/PyFstat/PyFstat/master/etc/pyfstat.yml)
 1. run
