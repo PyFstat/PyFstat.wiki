@@ -1,0 +1,19 @@
+# Notes for developers
+
+## contributing guide
+
+see https://github.com/PyFstat/PyFstat#contributors
+
+## installing a dev environment with all tools enabled
+
+see https://github.com/PyFstat/PyFstat#optional-dependencies
+and https://github.com/PyFstat/PyFstat/wiki/conda-environments#development-environment
+
+## updating docs after adding a new module
+
+1. `cd docs`
+2. `sphinx-apidoc -f -o source ../ ../versioneer.py ../setup.py`
+3. important: use `git add -p` to only add the added submodule bit in `pyfstat.rst` and _not_ kill/overwrite the custom text at the start of the two files, discard those other parts of the diff please.
+
+## maintainers
+ see https://github.com/PyFstat/PyFstat/wiki/maintainer-notes
