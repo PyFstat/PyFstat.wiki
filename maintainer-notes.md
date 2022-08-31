@@ -47,3 +47,10 @@ Currently, a full release should update the following:
 
 * The [stable channel](https://pyfstat.readthedocs.io/en/stable/) will automatically update (check build status [here](https://readthedocs.org/projects/pyfstat/builds/)).
 * Permanent version-specific `vx.y.z` builds should also usually be created automatically, but if one must be triggered manually, this can be done through the dropdown and "Build Version" button on that same page.
+
+## fix PR status checks after changing workflows 
+
+* After updating `integration.yml` (or in principle other workflows run by actions on each PR and required to pass),
+it can happen that jobs that were removed still show up but never run,
+e.g. `build (3.x) Expected — Waiting for status to be reported` after removing python `3.x` from the matrix.
+To fix this, go to "settings/branch_protection_rules" and update "Status checks that are required".
