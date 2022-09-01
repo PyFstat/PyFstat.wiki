@@ -42,13 +42,17 @@ mamba activate pyfstat
 If you plan to contribute to PyFstat development,
 instead definitely start from a clone and then please do
 ```
-mamba env create -f etc/pyfstat-dev.yml
+NO_LALSUITE_FROM_PYPI=1 mamba env create -f etc/pyfstat-dev.yml
 mamba activate pyfstat-dev
 ```
 If you get an error like `does not appear to be a Python project: neither 'setup.py' nor 'pyproject.toml' found`,
 you likely ran the `create` command from a different relative path to the `.yml` file;
 but the final dev-mode installation of PyFstat itself from its repo only works
 if you run this command from the repo's main directory as indicated above.
+
+Note that the `NO_LALSUITE_FROM_PYPI` environment variable is set
+to avoid pulling in the `lalsuite` monolithic dependency from PyPI,
+while we already have the `lalpulsar` and other specific requirements installed from conda.
 
 And in this case don't forget to run afterwards one more command
 to set you up for automated code quality checks:
