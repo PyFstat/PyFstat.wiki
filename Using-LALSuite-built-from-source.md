@@ -2,11 +2,10 @@ If you prefer to make your own LALSuite installation
 [from source](https://git.ligo.org/lscsoft/lalsuite/),
 make sure it is **swig-enabled** and contains at least the `lal` and `lalpulsar` packages.
 
-LALsuite should be compiled *after creating a virtual environment or conda environment*
-[as strongly recommended earlier in this document](#installation),
+LALsuite should be compiled *after* creating a virtual environment or conda environment,
 for it must be installed alongside the Python executable,
 but *before installing PyFstat*, as failing to do so may result in
-incompatible versions of LALSuite subpackages being installed on the same environment.
+incompatible versions of LALSuite subpackages being installed in the same environment.
 
 More specifically, the `--prefix` option in LALSuite's `configure`
 should point to the folder containing Python's `bin` and `lib` folder.
