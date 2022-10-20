@@ -1,6 +1,8 @@
 If you prefer to make your own LALSuite installation
 [from source](https://git.ligo.org/lscsoft/lalsuite/),
-make sure it is **swig-enabled** and contains at least the `lal` and `lalpulsar` packages.
+make sure it is **swig-enabled**,
+contains at least the `lal` and `lalpulsar` packages,
+and you have run `git lfs install`.
 
 Using a custom LALSuite installation *requires* to install PyFstat from source using
 the `NO_LALSUITE_FROM_PYPI=1` environment variable.
