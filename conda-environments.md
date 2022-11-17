@@ -70,6 +70,28 @@ you can simply
 mamba install -c conda-forge pyfstat 
 ```
 
+# enabling jupyter notebooks
+
+The most robust ways to run PyFstat in jupyter notebooks is to install the jupyter server into the same environment and launch in _from a terminal with the environment activated_, e.g.:
+```
+conda activate pyfstat
+mamba install -c conda-forge jupyter
+jupyter notebook
+```
+
+Note: many sites recommend to install a kernel for your environment to your user profile, so that you can then run the jupyter server from the system installation and still get all package dependencies from the environment.
+This turns out to be problematic for PyFstat because we need to call some LALSuite commandline executables, and apparently [loading a jupyter kernel does not update the path for executables](https://github.com/jupyter/notebook/issues/4527) (`$PATH` or `os.environ["PATH"]`, specifically).
+The method recommended above, and then using the default kernel (will typically show as `Python 3 (ipykernel)`), avoids that problem.
+But if you need to run from a jupyter server outside the environment and hence use a custom kernel, see [the official ipython docs](https://ipython.readthedocs.io/en/stable/install/kernel_install.html) and, if you get errors like `RuntimeError: Could not find either lalpulsar or lalapps version of command Makefakedata_v5` from PyFstat, then a workaround could be to put at the start of your notebook
+```
+import os
+import sys
+env_bin = os.path.dirname(sys.executable)
+if not env_bin in os.environ["PATH"]:
+    os.environ["PATH"] = f'{env_bin}:{os.environ["PATH"]}'
+import pyfstat
+```
+
 # igwn environments
 
 Most of the dependencies of PyFstat (but not PyFstat itself so far)
