@@ -43,10 +43,12 @@ Currently, a full release should update the following:
   1. outside python, check `lalapps_version`
 * For _release candidates_, a more manual procedure is needed, see [this documentation](https://conda-forge.org/docs/maintainer/knowledge_base.html#pre-release-builds). NOTE that when they say "Used a personal fork of the feedstock to propose changes" they actually mean "personal" as in "single-user", because "PRs from organization accounts cannot be rerendered because of GitHub permissions", so the first step is to fork into the maintainer's own namespace (not into `pyfstat`), create a branch with the updated recipe there, and then a PR into the official feedstock repo's `rc` branch.
 
-## ReadThe Docs
+## ReadTheDocs
 
 * The [stable channel](https://pyfstat.readthedocs.io/en/stable/) will automatically update (check build status [here](https://readthedocs.org/projects/pyfstat/builds/)).
 * Permanent version-specific `vx.y.z` builds should also usually be created automatically, but if one must be triggered manually, this can be done through the dropdown and "Build Version" button on that same page.
+* Errors of the type `Unable to locate build via Github Actions API. Please upload with the Codecov repository upload token to resolve issue.` seem to be just a weird expression of a timeout error / rate limitation, see https://github.com/codecov/codecov-action/issues/557
+* OS and python versions may need to be updated once in a while in https://github.com/PyFstat/PyFstat/blob/master/.readthedocs.yml
 
 ## fix PR status checks after changing workflows 
 
