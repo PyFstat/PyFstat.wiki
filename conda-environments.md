@@ -1,24 +1,19 @@
 As described in the [README](https://github.com/PyFstat/PyFstat/blob/master/README.md),
-one of the options for installing PyFstat is [conda](https://docs.conda.io/en/latest/).
+one of the options for installing PyFstat is via some flavour of [conda](https://docs.conda.io/en/latest/).
+This gives you project-specific environments that are better isolated than python's standard venvs.
+(Though they still rely on some system packages such as LaTeX.)
 
-If you don't have it on your system yet,
-the fastest/easiest method is to install the minimal `Miniconda` distribution,
-following the instructions for your operating system at
-[here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/).
+If you don't have conda or mamba on your system yet,
+our recommended method is to install [Mambaforge](https://mamba.readthedocs.io/en/latest/installation.html).
+Don't get confused about the various different options on the github page it links to,
+remember what you want to download is "Mambaforge" (for your operating system).
+This combines two things:
+* The executable `mamba` is a more-or-less drop-in replacement for `conda`, which mainly resolves dependencies much faster.
+* The "forge" part refers to the community repository that packages will be pulled from,
+see for example [PyFstat's conda-forge page](https://anaconda.org/conda-forge/pyfstat).
 
-Since v1.8.0, PyFstat is available [directly from conda-forge](https://anaconda.org/conda-forge/pyfstat).
-
-Any of these ways of installing PyFstat from conda-forge
-will automatically include a full set of ephemerides,
-and you shouldn't need to download those manually.
-
-In the commands below,
-we use the improved installer
-[mamba](https://mamba.readthedocs.io/)
-instead of plain `conda`,
-since it resolves dependencies much faster.
-If you can't or don't want to use it,
-just replace all `mamba` with `conda`.
+If you can't or don't want to use mamba, e.g. because you already have a system installation of standard conda available
+or get some errors from mamba, just replace all `mamba` commands below with `conda`.
 
 # creating a new environment
 
@@ -40,15 +35,15 @@ mamba activate pyfstat
 ## development environment
 
 If you plan to contribute to PyFstat development,
-instead definitely start from a clone and then please do
+instead definitely start from a git clone,
+and then please do
 ```
 NO_LALSUITE_FROM_PYPI=1 mamba env create -f etc/pyfstat-dev.yml
 mamba activate pyfstat-dev
 ```
 If you get an error like `does not appear to be a Python project: neither 'setup.py' nor 'pyproject.toml' found`,
-you likely ran the `create` command from a different relative path to the `.yml` file;
-but the final dev-mode installation of PyFstat itself from its repo only works
-if you run this command from the repo's main directory as indicated above.
+you likely ran the `create` command from a different relative path to the `.yml` file.
+Please run this command from the repo's main directory as indicated above.
 
 Note that the `NO_LALSUITE_FROM_PYPI` environment variable is set
 to avoid pulling in the `lalsuite` monolithic dependency from PyPI,
@@ -72,9 +67,9 @@ mamba install -c conda-forge pyfstat
 
 # enabling jupyter notebooks
 
-The most robust ways to run PyFstat in jupyter notebooks is to install the jupyter server into the same environment and launch in _from a terminal with the environment activated_, e.g.:
+The most robust ways to run PyFstat in jupyter notebooks is to install the jupyter server into the same environment and launch it _from a terminal with the environment activated_, e.g.:
 ```
-conda activate pyfstat
+mamba activate pyfstat
 mamba install -c conda-forge jupyter
 jupyter notebook
 ```
@@ -97,14 +92,15 @@ import pyfstat
 Most of the dependencies of PyFstat (but not PyFstat itself so far)
 are also contained in the [igwn environments](https://computing.docs.ligo.org/conda/)
 which contain many gravitational-wave data analysis tools.
-(Warning: huge download size!)
+(Warning: huge download size if you're not working on an LVK machine!)
 
 # updating to a new release
 
 To update after a new release,
 it might be smartest to just wipe and recreate your environment.
 Alternatively, being aware of possible side effects,
-and especially only if you have not manually installed/upgraded any packages with `pip` in the same environment:
+and especially only if you have not manually installed/upgraded any packages with `pip` in the same environment,
+you may try at your own risk:
 ```
 mamba update -c conda-forge pyfstat
 ```
@@ -122,7 +118,6 @@ Depending on your operating system, that may already be sufficient, or you may _
 ```
 mamba install -c conda-forge compilers cudatoolkit-dev
 ```
-(or add those two packages to the `.yml`)
 to get a working `nvcc` with a compatible `gcc`.
 
-Or better yet, you could add these dependencies to your copy of the .yml recipe.
+Or better yet, you could add these dependencies to your copy of the `.yml` recipe.
