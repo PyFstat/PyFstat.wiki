@@ -129,3 +129,15 @@ to the best of our knowledge you currently **cannot** run PyFstat on it,
 because there are no recent LALSuite versions available.
 
 Instead, please consider using the [Windows subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/) and installing Mambaforge inside it. This has been tested a few times and seems to work reasonably well. If you want to increase your chances of getting support for this installation mode from the PyFstat maintainers, using a Debian-based distribution is recommended.
+
+# for submitting jobs via condor (mainly on LVK clusters)
+
+If you want to submit jobs on a cluster running the [cond*or*](https://htcondor.readthedocs.io/en/latest/) scheduler
+(more properly called HTCondor, and not to be confused with cond*a* the package/environment manager),
+like those of the LIGO-Virgo-KAGRA collaboration,
+advice on how that should optimally interact with cond*a* environments changes frequently.
+As of July 2023, a robust way seems to be to *no longer use `GetEnv`*,
+but instead point the `executable` to the absolute path of the python executable inside your environment,
+and let it automagically figure out how to load the dependencies from that environment.
+The name of the script you want to run then has to be the first entry under `arguments`, before any named argparse arguments.
+Check the HTCondor documentation for more details.
