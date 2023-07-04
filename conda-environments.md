@@ -121,3 +121,11 @@ mamba install -c conda-forge compilers cudatoolkit-dev
 to get a working `nvcc` with a compatible `gcc`.
 
 Or better yet, you could add these dependencies to your copy of the `.yml` recipe.
+
+# for Windows users
+
+While there are conda installers for Windows and other python environments that look like they should do the job,
+to the best of our knowledge you currently **cannot** run PyFstat on it,
+because there are no recent LALSuite versions available.
+
+Instead, please consider using the [Windows subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/) and installing Mambaforge inside it. This has been tested a few times and seems to work reasonably well. If you want to increase your chances of getting support for this installation mode from the PyFstat maintainers, using a Debian-based distribution is recommended.
