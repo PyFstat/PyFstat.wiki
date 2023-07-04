@@ -55,7 +55,9 @@ to set you up for automated code quality checks:
 pre-commit install
 ```
 
-# adding to an existing environment
+# miscellaneous tips
+
+## adding to an existing environment
 
 Alternatively, if you prefer to [manage your own conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html),
 you can simply
@@ -65,7 +67,19 @@ you can simply
 mamba install -c conda-forge pyfstat 
 ```
 
-# enabling jupyter notebooks
+## updating to a new release
+
+To update after a new release,
+it might be smartest to just wipe and recreate your environment.
+Alternatively, being aware of possible side effects,
+and especially only if you have not manually installed/upgraded any packages with `pip` in the same environment,
+you may try at your own risk:
+```
+mamba update -c conda-forge pyfstat
+```
+(Note the `-c conda-forge` is important, otherwise it will change a lot of packages to the default channel.)
+
+## enabling jupyter notebooks
 
 The most robust ways to run PyFstat in jupyter notebooks is to install the jupyter server into the same environment and launch it _from a terminal with the environment activated_, e.g.:
 ```
@@ -87,26 +101,14 @@ if not env_bin in os.environ["PATH"]:
 import pyfstat
 ```
 
-# igwn environments
+## igwn environments
 
 Most of the dependencies of PyFstat (but not PyFstat itself so far)
 are also contained in the [igwn environments](https://computing.docs.ligo.org/conda/)
 which contain many gravitational-wave data analysis tools.
 (Warning: huge download size if you're not working on an LVK machine!)
 
-# updating to a new release
-
-To update after a new release,
-it might be smartest to just wipe and recreate your environment.
-Alternatively, being aware of possible side effects,
-and especially only if you have not manually installed/upgraded any packages with `pip` in the same environment,
-you may try at your own risk:
-```
-mamba update -c conda-forge pyfstat
-```
-(Note the `-c conda-forge` is important, otherwise it will change a lot of packages to the default channel.)
-
-# optional dependency: pycuda
+## optional dependency: pycuda
 
 If you want to use the `pycuda` implementation of the transient-CW detection statistics,
 you also need to add the corresponding package to your `.yml` file,
@@ -122,7 +124,7 @@ to get a working `nvcc` with a compatible `gcc`.
 
 Or better yet, you could add these dependencies to your copy of the `.yml` recipe.
 
-# for Windows users
+## for Windows users
 
 While there are conda installers for Windows and other python environments that look like they should do the job,
 to the best of our knowledge you currently **cannot** run PyFstat on it,
@@ -130,7 +132,7 @@ because there are no recent LALSuite versions available.
 
 Instead, please consider using the [Windows subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/) and installing Mambaforge inside it. This has been tested a few times and seems to work reasonably well. If you want to increase your chances of getting support for this installation mode from the PyFstat maintainers, using a Debian-based distribution is recommended.
 
-# for submitting jobs via condor (mainly on LVK clusters)
+## submitting jobs via condor (mainly on LVK clusters)
 
 If you want to submit jobs on a cluster running the [cond*or*](https://htcondor.readthedocs.io/en/latest/) scheduler
 (more properly called HTCondor, and not to be confused with cond*a* the package/environment manager),
