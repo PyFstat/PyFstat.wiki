@@ -1,19 +1,22 @@
 As described in the [README](https://github.com/PyFstat/PyFstat/blob/master/README.md),
-one of the options for installing PyFstat is via some flavour of [conda](https://docs.conda.io/en/latest/).
+one of the options for installing PyFstat is via some flavour of
+[conda](https://docs.conda.io/)
+or [mamba](https://mamba.readthedocs.io/).
 This gives you project-specific environments that are better isolated than python's standard venvs.
 (Though they still rely on some system packages such as LaTeX.)
 
 If you don't have conda or mamba on your system yet,
-our recommended method is to install [Mambaforge](https://mamba.readthedocs.io/en/latest/installation.html).
-Don't get confused about the various different options on the github page it links to,
-remember what you want to download is "Mambaforge" (for your operating system).
-This combines two things:
-* The executable `mamba` is a more-or-less drop-in replacement for `conda`, which mainly resolves dependencies much faster.
-* The "forge" part refers to the community repository that packages will be pulled from,
+our currently recommended method is to install [Miniforge](https://github.com/conda-forge/miniforge),
+downloading the right installer for your operating system.
+As of September 2023, this now includes the `mamba` executable,
+which mainly resolves dependencies much faster than standard `conda`.
+The "forge" part refers to the community repository that packages will be pulled from,
 see for example [PyFstat's conda-forge page](https://anaconda.org/conda-forge/pyfstat).
 
-If you can't or don't want to use mamba, e.g. because you already have a system installation of standard conda available
-or get some errors from mamba, just replace all `mamba` commands below with `conda`.
+If you can't or don't want to use `mamba`,
+e.g. because you already have a system installation of standard `conda` available
+or get some errors from `mamba`,
+just replace all `mamba` commands below with `conda`.
 
 # creating a new environment
 
