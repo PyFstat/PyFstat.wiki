@@ -31,8 +31,9 @@ Currently, a full release should update the following:
 
 ## PyPi
 
-* Fully automatic.
+* Mostly automatic.
 * Packages are uploaded at the end of the [main "Integration Tests" action](https://github.com/PyFstat/PyFstat/actions?query=workflow%3A%22Integration+Tests%22) whenever a release (=tag) is created. The action is configured from [this .yml](https://github.com/PyFstat/PyFstat/blob/master/.github/workflows/integration.yml). It tries to upload to [test.pypi.org](https://test.pypi.org/project/PyFstat/) first and to the main instance only if that one worked.
+* As of 2024, for the real PyPI there is now a "Deployment review" step where an email is sent and an approval button has to be clicked before the upload happens.
 
 ## Conda forge
 
