@@ -2,12 +2,20 @@
 
 ## contributing guide
 
-see https://github.com/PyFstat/PyFstat#contributors
+* see https://github.com/PyFstat/PyFstat#contributors
 
 ## installing a dev environment with all tools enabled
 
-see https://github.com/PyFstat/PyFstat#optional-dependencies
-and https://github.com/PyFstat/PyFstat/wiki/conda-environments#development-environment
+* see https://github.com/PyFstat/PyFstat#optional-dependencies
+* and https://github.com/PyFstat/PyFstat/wiki/conda-environments#development-environment
+
+## building docs locally
+
+
+```
+pip install pyfstat[docs]
+sphinx-build -M html docs/source/ docs/
+```
 
 ## updating docs after adding a new module
 
