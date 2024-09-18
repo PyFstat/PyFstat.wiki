@@ -9,8 +9,14 @@
 * see https://github.com/PyFstat/PyFstat#optional-dependencies
 * and https://github.com/PyFstat/PyFstat/wiki/conda-environments#development-environment
 
-## building docs locally
+## codespell
 
+* to fix errors interactively, run on the relevant file(s) like this:
+```
+codespell -w -i 3 pyfstat/core.py
+```
+
+## building docs locally
 
 ```
 pip install pyfstat[docs]
