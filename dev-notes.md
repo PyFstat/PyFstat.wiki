@@ -2,7 +2,7 @@
 
 ## contributing guide
 
-* see https://github.com/PyFstat/PyFstat#contributors
+* see https://github.com/PyFstat/PyFstat#contributing-to-pyfstat
 
 ## installing a dev environment with all tools enabled
 
