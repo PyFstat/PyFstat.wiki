@@ -1,22 +1,21 @@
 As described in the [README](https://github.com/PyFstat/PyFstat/blob/master/README.md),
 one of the options for installing PyFstat is via some flavour of
-[conda](https://docs.conda.io/)
-or [mamba](https://mamba.readthedocs.io/).
+[conda](https://docs.conda.io/).
 This gives you project-specific environments that are better isolated than python's standard venvs.
 (Though they still rely on some system packages such as LaTeX.)
 
-If you don't have conda or mamba on your system yet,
+If you don't have conda
+(or the drop-in replacement [mamba](https://mamba.readthedocs.io))
+ on your system yet,
 our currently recommended method is to install [Miniforge](https://github.com/conda-forge/miniforge),
 downloading the right installer for your operating system.
-As of September 2023, this now includes the `mamba` executable,
-which mainly resolves dependencies much faster than standard `conda`.
 The "forge" part refers to the community repository that packages will be pulled from,
 see for example [PyFstat's conda-forge page](https://anaconda.org/conda-forge/pyfstat).
 
-If you can't or don't want to use `mamba`,
-e.g. because you already have a system installation of standard `conda` available
-or get some errors from `mamba`,
-just replace all `mamba` commands below with `conda`.
+Modern `conda` versions (since 2023)
+include the faster solver from `mamba` internally,
+but if on your system it is preferred, you can still
+replace all `conda` commands below with `mamba`.
 
 # creating a new environment
 
@@ -26,13 +25,13 @@ and to start from a minimal clean environment:
 1. download [pyfstat.yml](https://raw.githubusercontent.com/PyFstat/PyFstat/master/etc/pyfstat.yml)
 1. run
 ```
-mamba env create -f pyfstat.yml
-mamba activate pyfstat
+conda env create -f pyfstat.yml
+conda activate pyfstat
 ```
 or, from the main directory of a git clone, run:
 ```
-mamba env create -f etc/pyfstat.yml
-mamba activate pyfstat
+conda env create -f etc/pyfstat.yml
+conda activate pyfstat
 ```
 
 ## development environment
@@ -41,8 +40,8 @@ If you plan to contribute to PyFstat development,
 instead definitely start from a git clone,
 and then please do
 ```
-NO_LALSUITE_FROM_PYPI=1 mamba env create -f etc/pyfstat-dev.yml
-mamba activate pyfstat-dev
+NO_LALSUITE_FROM_PYPI=1 conda env create -f etc/pyfstat-dev.yml
+conda activate pyfstat-dev
 ```
 If you get an error like `does not appear to be a Python project: neither 'setup.py' nor 'pyproject.toml' found`,
 you likely ran the `create` command from a different relative path to the `.yml` file.
@@ -67,7 +66,7 @@ you can simply
 * add `pyfstat` as a dependency to an existing recipe
 * or, to install PyFstat into your currently active environment, just run
 ```## 
-mamba install -c conda-forge pyfstat 
+conda install -c conda-forge pyfstat 
 ```
 
 ## updating to a new release
@@ -78,7 +77,7 @@ Alternatively, being aware of possible side effects,
 and especially only if you have not manually installed/upgraded any packages with `pip` in the same environment,
 you may try at your own risk:
 ```
-mamba update -c conda-forge pyfstat
+conda update -c conda-forge pyfstat
 ```
 (Note the `-c conda-forge` is important, otherwise it will change a lot of packages to the default channel.)
 
@@ -86,8 +85,8 @@ mamba update -c conda-forge pyfstat
 
 The most robust ways to run PyFstat in jupyter notebooks is to install the jupyter server into the same environment and launch it _from a terminal with the environment activated_, e.g.:
 ```
-mamba activate pyfstat
-mamba install -c conda-forge jupyter
+conda activate pyfstat
+conda install -c conda-forge jupyter
 jupyter notebook
 ```
 
@@ -117,11 +116,11 @@ If you want to use the `pycuda` implementation of the transient-CW detection sta
 you also need to add the corresponding package to your `.yml` file,
 or in an existing environment do
 ```
-mamba install -c conda-forge pycuda
+conda install -c conda-forge pycuda
 ```
 Depending on your operating system, that may already be sufficient, or you may _also_ have to do
 ```
-mamba install -c conda-forge compilers cudatoolkit-dev
+conda install -c conda-forge compilers cudatoolkit-dev
 ```
 to get a working `nvcc` with a compatible `gcc`.
 
@@ -133,7 +132,7 @@ While there are conda installers for Windows and other python environments that 
 to the best of our knowledge you currently **cannot** run PyFstat on it,
 because there are no recent LALSuite versions available.
 
-Instead, please consider using the [Windows subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/) and installing Mambaforge inside it. This has been tested a few times and seems to work reasonably well. If you want to increase your chances of getting support for this installation mode from the PyFstat maintainers, using a Debian-based distribution is recommended.
+Instead, please consider using the [Windows subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/) and installing miniforge inside it. This has been tested a few times and seems to work reasonably well. If you want to increase your chances of getting support for this installation mode from the PyFstat maintainers, using a Debian-based distribution is recommended.
 
 ## submitting jobs via condor (mainly on LVK clusters)
 
