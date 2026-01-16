@@ -2,7 +2,7 @@
 
 ## contributing guide
 
-* see https://github.com/PyFstat/PyFstat#contributing-to-pyfstat
+* see https://github.com/PyFstat/PyFstat?tab=readme-ov-file#contributing-to-pyfstat
 
 ## installing a dev environment with all tools enabled
 
