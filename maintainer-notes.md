@@ -51,9 +51,9 @@ Currently, a full release should update the following:
 * Errors of the type `Unable to locate build via Github Actions API. Please upload with the Codecov repository upload token to resolve issue.` seem to be just a weird expression of a timeout error / rate limitation, see https://github.com/codecov/codecov-action/issues/557
 * OS and python versions may need to be updated once in a while in https://github.com/PyFstat/PyFstat/blob/master/.readthedocs.yml
 
-## fix PR status checks after changing workflows 
+## fix PR status checks after changing workflows (stale actions)
 
 * After updating `integration.yml` (or in principle other workflows run by actions on each PR and required to pass),
 it can happen that jobs that were removed still show up but never run,
 e.g. `build (3.x) Expected — Waiting for status to be reported` after removing python `3.x` from the matrix.
-To fix this, go to "settings/branch_protection_rules" and update "Status checks that are required".
+To fix this, go to "settings/branches/branch_protection_rules" and update "Status checks that are required".
